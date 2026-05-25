@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 CANVA AI教學應用與班級經營工具箱</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 50%, #f0f9ff 100%);
+            min-height: 100vh;
+        }
+        /* Canva 風格玻璃擬態卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.18);
+        }
+        /* 自訂美化捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(243, 232, 255, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8b4fe;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c084fc;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen pb-12">
+
+    <!-- 頂部導覽列 -->
+    <nav class="glass-card sticky top-0 z-50 px-6 py-4 mx-4 my-3 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-400 via-purple-500 to-blue-500 flex items-center justify-center text-xl text-white shadow-md">
+                🎨
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-black bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 bg-clip-text text-transparent">CANVA AI教學應用</h1>
+                <p class="text-xs text-purple-600 font-medium">智慧班級經營與網頁應用實踐指南</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="https://happyg6s.my.canva.site/dagqnqgjha8" target="_blank" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-sm hover:opacity-95 shadow-md hover:shadow-purple-200 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-square-poll-horizontal"></i> 我們的範例網站
+            </a>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        
+        <!-- 橫幅引言區 (完全呼應 Canva 範例網站柔和色系) -->
+        <header class="text-center my-6 max-w-4xl mx-auto glass-card p-8 md:p-10 rounded-3xl relative overflow-hidden">
+            <!-- 裝飾背景圓 -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100 rounded-full mix-blend-multiply filter blur-2xl opacity-60"></div>
+            <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-blue-100 rounded-full mix-blend-multiply filter blur-2xl opacity-60"></div>
+            
+            <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold tracking-wider mb-4">
+                ✨ 讓 AI 成為您的課堂魔法師
+            </span>
+            <h2 class="text-3xl md:text-4xl font-black text-gray-800 leading-tight mb-4">
+                用 <span class="bg-gradient-to-r from-pink-500 via-purple-600 to-blue-500 bg-clip-text text-transparent">Canva AI</span> 輕鬆打造專屬班級網頁
+            </h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-6">
+                本站專為中小學教育工作者設計，提供全面性的 Canva AI 教學資源。您將學習如何結合 AI 提示詞產出高質感的課堂小工具，並一鍵嵌入 Canva 網站，讓數位教學與班級經營事半功倍！
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 text-xs md:text-sm font-semibold text-gray-500">
+                <span><i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> 5 大 Canva AI 教學</span>
+                <span><i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> 9 大班級管理神器提示詞</span>
+                <span><i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> AI 提示詞撰寫心法</span>
+            </div>
+        </header>
+
+        <!-- 通知浮動框 -->
+        <div id="toast-container" class="fixed top-24 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+        <!-- ⚠️ 重點專區：工具網站提示詞撰寫要點 -->
+        <section class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-2xl p-2 bg-pink-100 text-pink-700 rounded-xl">🔑</span>
+                <div>
+                    <h3 class="text-2xl font-black text-gray-800">網頁工具 AI 提示詞 (Prompt) 撰寫重點</h3>
+                    <p class="text-sm text-gray-500">掌握關鍵架構，讓 ChatGPT 或 Claude 100% 聽懂指令，生成完美網頁</p>
+                </div>
+            </div>
+
+            <!-- 5 大撰寫重點卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                
+                <div class="bg-white/80 border border-pink-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                    <div class="text-pink-600 font-bold text-lg mb-2">1. 設定精準角色</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        在提示詞開頭指派 AI 擔任「<b>資深前端工程師與教育網頁 UI/UX 設計師</b>」，並說明這是為國小/國中生班級經營設計的網頁，能大幅限制其設計風格，避免產生死板的企業風。
+                    </p>
+                </div>
+
+                <div class="bg-white/80 border border-purple-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                    <div class="text-purple-600 font-bold text-lg mb-2">2. UI 設計明確定義</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        不要給含糊的「好看就好」，應直接指定「<b>馬卡龍漸層背景</b>、<b>粉紅粉藍紫柔和配色</b>、<b>圓角16px與毛玻璃卡片風格</b>、並使用 <b>Noto Sans TC</b> 繁體中文字型與 <b>Font Awesome</b> 網頁圖標」。
+                    </p>
+                </div>
+
+                <div class="bg-white/80 border border-blue-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                    <div class="text-blue-600 font-bold text-lg mb-2">3. 詳列核心功能模組</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        將需求分成：<b>1. 表單輸入區</b>（如班級下拉選單、人數選擇）、<b>2. 統計資訊卡</b>、<b>3. 資料展示表格</b>。並列出欄位內容。功能細節越精確，AI 產出就越不需二次調整。
+                    </p>
+                </div>
+
+                <div class="bg-white/80 border border-green-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                    <div class="text-green-600 font-bold text-lg mb-2">4. 規範互動機制</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        要求 AI 做好「<b>表單必填驗證</b>、<b>點擊按鈕後的縮小微動畫</b>、以及<b>成功複製提示時使用精美的 Toast 彈窗</b>，絕對不要用原生 `alert()` 阻礙操作」，提升使用者體驗。
+                    </p>
+                </div>
+
+                <div class="bg-white/80 border border-amber-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                    <div class="text-amber-600 font-bold text-lg mb-2">5. 整合 Canva 技術</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        如果是要在 Canva 中實現雲端儲存，提示詞必須加入「<b>要求整合 Canva Data SDK (/_sdk/data_sdk.js) 連動 Canva Sheet 永久保存資料</b>」，才能將靜態網頁進化成動態雲端系統。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 分區 1：Canva AI 5大範疇教學 -->
+        <section class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-2xl p-2 bg-purple-100 text-purple-700 rounded-xl">💡</span>
+                <div>
+                    <h3 class="text-2xl font-black text-gray-800">Canva AI 5大教學應用模組</h3>
+                    <p class="text-sm text-gray-500">深入了解 Canva 內建 AI 在各數位教學面向的實踐路徑</p>
+                </div>
+            </div>
+
+            <!-- 5 大教學卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                
+                <!-- 卡片 1: 圖片 AI -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center text-2xl mb-4">🖼️</div>
+                        <h4 class="font-bold text-lg text-pink-700 mb-2">圖片 AI 工具 application</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            使用 Canva 的「魔法媒體 (Magic Media)」或「DALL-E 3」等擴充套件，輸入繁體中文描述，直接產出精緻的課堂插圖、獎狀背景與節慶海報。
+                        </p>
+                    </div>
+                    <button onclick="openModal('ai-img')" class="w-full py-2.5 bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold rounded-xl transition-colors">
+                        查看教學與提示詞 <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- 卡片 2: 程式 AI -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl mb-4">💻</div>
+                        <h4 class="font-bold text-lg text-blue-700 mb-2">程式 AI 嵌入技術</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            透過 AI 撰寫完整的單一網頁工具，並整合 Canva Data SDK 直接嵌入 Canva 網站中儲存資料，打造免主機、免付費的雲端網頁系統。
+                        </p>
+                    </div>
+                    <button onclick="openModal('ai-code')" class="w-full py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl transition-colors">
+                        查看教學與提示詞 <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- 卡片 3: 簡報 AI -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-2xl mb-4">📊</div>
+                        <h4 class="font-bold text-lg text-purple-700 mb-2">簡報 AI 快速生成</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            使用「魔法設計 (Magic Design) 簡報」，提供主題大綱即可秒速生成投影片大綱。再利用「AI 一鍵翻譯」瞬間產出雙語親師交流簡報。
+                        </p>
+                    </div>
+                    <button onclick="openModal('ai-ppt')" class="w-full py-2.5 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-colors">
+                        查看教學與提示詞 <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- 卡片 4: 文字 AI -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-2xl mb-4">✍️</div>
+                        <h4 class="font-bold text-lg text-green-700 mb-2">文字 AI 智慧助理</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            利用「魔法寫作 (Magic Write)」重寫、擴寫或潤飾親師聯絡通知、編排每週特色班級週報、甚至批改小日記並產出引導評語。
+                        </p>
+                    </div>
+                    <button onclick="openModal('ai-text')" class="w-full py-2.5 bg-green-50 hover:bg-green-100 text-green-700 text-xs font-bold rounded-xl transition-colors">
+                        查看教學與提示詞 <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- 卡片 5: 專案 AI -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-2xl mb-4">🚀</div>
+                        <h4 class="font-bold text-lg text-amber-700 mb-2">專案 AI 班級整合</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            結合批量建立 (Bulk Create) 功能，自動匯入學生名冊試算表，瞬間生成 30 個學生的客製化座位表或生日卡，提升行政效率。
+                        </p>
+                    </div>
+                    <button onclick="openModal('ai-project')" class="w-full py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold rounded-xl transition-colors">
+                        查看教學與提示詞 <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 分區 2：班級經營神器 提示詞庫大公開 -->
+        <section class="mb-12">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl p-2 bg-pink-100 text-pink-700 rounded-xl">📋</span>
+                    <div>
+                        <h3 class="text-2xl font-black text-gray-800">班級經營 9 大工具提示詞庫</h3>
+                        <p class="text-sm text-gray-500">一鍵複製完整大師提示詞，立刻在 AI 環境中生成您的專屬網頁！</p>
+                    </div>
+                </div>
+                <!-- 篩選器 -->
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-gray-500">快速定位：</span>
+                    <select id="prompt-filter" class="px-3 py-1.5 rounded-lg border border-purple-200 bg-white text-sm text-purple-700 focus:ring-2 focus:ring-purple-300 outline-none">
+                        <option value="all">顯示所有工具</option>
+                        <option value="sweep">1. 掃具登記系統</option>
+                        <option value="diary">2. 每日聯絡簿</option>
+                        <option value="vote">3. 快速投票系統</option>
+                        <option value="teeth">4. 班級潔牙紀錄</option>
+                        <option value="health">5. 運動與健康追蹤</option>
+                        <option value="read">6. 寧靜閱讀空間</option>
+                        <option value="tree">7. 爬樹競賽系統</option>
+                        <option value="clean">8. 打掃工作分配表</option>
+                        <option value="roll">9. 互動點名與出缺席</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 提示詞卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="prompt-cards-container">
+                
+                <!-- 卡片 1: 掃具登記 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="sweep">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">🧹 衛生管理</span>
+                            <span class="text-xs text-gray-400">Data SDK 整合</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">1. 掃具登記系統</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            班級清潔用具領用管理系統。支援60個班級選擇、8大分類23種清潔用具，內建預覽區、統計資訊卡（總登記、參與班級、物品數）與雲端資料同步。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('sweep')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('sweep')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 2: 每日作業聯絡簿 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="diary">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">📖 親師日常</span>
+                            <span class="text-xs text-gray-400">Canva Sheet 存儲</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">2. 每日作業聯絡簿</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            整合六科目作業、攜帶物品清單、明日服裝與每日隨機成語（20個）/課室英語（35個）。自動生成家長勾選區、統計進度條與可複製完成作業文字框。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('diary')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('diary')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 3: 快速投票統計系統 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="vote">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">🗳️ 課堂互動</span>
+                            <span class="text-xs text-gray-400">Chart.js + QR Code</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">3. 快速投票統計系統</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            支援教師模式（設定主題、隨機6碼、QR Code生出、匯出CSV）與學生模式（記名/不記名投票、填寫意見）。內建歷史查詢面板與彩色票數柱狀圖。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('vote')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('vote')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 4: 班級潔牙紀錄表 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="teeth">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-700">🦷 健康習慣</span>
+                            <span class="text-xs text-gray-400">Excel / XLSX 匯入</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">4. 班級潔牙紀錄表</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            內建 1-30 號預設學員與手動貼上/Excel匯入名單。動態判斷平日顯示「潔牙 (每日)」，週二額外顯示「含氟漱口 (每週二)」之即時雲端登記表格。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('teeth')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('teeth')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 5: 運動與健康追蹤 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="health">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">🏃 體能追蹤</span>
+                            <span class="text-xs text-gray-400">BMI / TDEE / 飲水</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">5. 每日運動與健康追蹤</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            自動計算 BMR/TDEE，支援有氧與重量訓練記錄、6種一鍵運動套餐、4餐卡路里追蹤與3種減重菜單、久坐提醒監控、及7天趨勢分析圖表。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('health')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('health')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 6: 寧靜閱讀空間 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="read">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-700">🌸 閱讀推廣</span>
+                            <span class="text-xs text-gray-400">YouTube API + 輕鬆閱讀</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">6. 寧靜閱讀空間</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            創造溫馨舒適的讀書氛圍。可貼上 YouTube 輕音樂連結一鍵嵌入並顯示跳動音符，記錄閱讀書籍、發送漂浮心得氣泡、與建立老師推薦圖書區。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('read')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('read')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 7: 爬樹競賽系統 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="tree">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700">🏆 團隊競賽</span>
+                            <span class="text-xs text-gray-400">視覺化爬樹 / Data SDK</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">7. 班級爬樹團隊競賽</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            以班級分組爬樹積分為主題。Excel 匯入或手動分組，各組代表動物會依分數上升到不同的樹枝高度，爭奪五層自訂水果獎勵。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('tree')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('tree')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 8: 班級打掃工作分配表 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="clean">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">🧹 環境檢核</span>
+                            <span class="text-xs text-gray-400">雙分頁任務卡片</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">8. 班級打掃工作分配表</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            日期與早/午打掃時段選擇，整合教室掃區(12項)與外掃廁所區(12項)，每個卡片可指派學生姓名、檢核等第(A-D)與填寫備註。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('clean')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('clean')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 9: 點名與出缺席系統 -->
+                <div class="prompt-card glass-card p-6 rounded-2xl flex flex-col justify-between hover:shadow-lg transition-all duration-300" data-type="roll">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-100 text-violet-700">📋 出缺出席</span>
+                            <span class="text-xs text-gray-400">年/月 歷史矩陣</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2">9. 學生出缺席統計系統</h4>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">
+                            支援年、月出缺席記錄矩陣表（30名學生），設有7種假別與點擊循環切換。內建即時月度統計、水平假別進度條、隨機產生資料與 Canva 試算表同步。
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showPromptDetail('roll')" class="flex-1 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-all">
+                            詳細架構
+                        </button>
+                        <button onclick="copyFullPrompt('roll')" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-copy"></i> 複製提示詞
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 共用彈窗系統 -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[85vh] overflow-y-auto shadow-2xl p-6 md:p-8 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div id="modal-content">
+                <!-- 內容動態注入 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾宣告 -->
+    <footer class="mt-20 border-t border-purple-100 glass-card py-8 text-center text-gray-500 text-sm">
+        <p class="mb-2">🎨 CANVA AI教學應用智慧工具箱</p>
+        <p class="text-xs text-purple-400">Classroom Web Tools Framework & Canva AI Prompt References | By James Su 🌟</p>
+    </footer>
+
+    <!-- 全域資料與邏輯指令碼 -->
+    <script>
+        // 1. 提示詞資料儲存
+        const promptData = {
+            sweep: {
+                title: "🧹 1. 掃具登記系統 完整提示詞",
+                tech: "技術規格：HTML5, CSS (Tailwind CDN), Vanilla JS, Canva Data SDK (/_sdk/data_sdk.js)",
+                content: `請幫我製作一個 班級清潔用具領用管理系統 ，具有以下功能和設計：
+🎨 設計要求
+色系 ：粉紅色、紫色、藍色漸層背景 (from-pink-50 via-purple-50 to-blue-50)
+字體 ：使用 Google Fonts 的「Noto Sans TC」（繁體中文）
+風格 ：卡片式設計，圓角陰影，漸層按鈕，現代簡潔風格
+響應式 ：支援桌面和行動裝置
+📝 核心功能
+1. 表單區塊
+- 班級選擇 ：下拉選單，包含一年1-10班、二年1-10班...六年1-10班（共60個班級）
+- 領用人姓名 ：文字輸入框
+- 清潔用具選擇 ：分類下拉選單，包含以下 8 大分類及對應 emoji：
+  🗑️ 垃圾袋與垃圾桶：垃圾袋(大)教室用 🛍️、垃圾袋(小) 廁所用 🛍️、垃圾桶(大)教室用 🗑️、垃圾桶(小) 廁所用 🗑️
+  🧼 清潔用品：洗手香皂 🧼、香皂網 🕸️、菜瓜布 🧽、洗手台小刷子 🪥
+  🧹 掃除用具：掃把 🧹、畚箕 🗂️、戶外掃把 🌿
+  🧽 拖地用具：拖把 🧽、拖地水桶 🪣、擰乾器 ⚙️
+  🪣 水桶與工具：小水桶(廚餘桶) 🥫、鐵夾 🔗
+  🚽 廁所清潔用品：馬桶刷 🪠、地板刷 🧹、浴廁清潔劑(請留空瓶) 🧴
+  🧴 清潔劑與噴瓶：漂白水噴瓶 🔫、漂白水 🧪、玻璃清潔劑(請留空瓶) 💙
+  🪟 玻璃清潔用具：伸縮玻璃刷 🪟
+- 數量選擇 ：下拉選單 1-10
+- 用具預覽區 ：展示已選擇的用具 and 數量，可單個移除，相同用具自動合併數量
+- 新增按鈕 ：綠色漸層按鈕，新增用具到預覽區
+- 領用日期 ：日期選擇器，預設為今天
+- 備註欄位 ：可選文字區域
+- 確認登記按鈕 ：粉紫色漸層按鈕，全寬
+2. 統計資訊卡片（3欄網格）
+- 總登記筆數：粉紅色卡片
+- 參與班級數：紫色卡片
+- 總領用物品數：藍色卡片
+3. 記錄列表區塊
+- 班級篩選 ：下拉選單，可篩選所有班級或特定班級
+- 表格 ：
+  欄位：班級、領用人、清潔用具、數量、領用日期、備註，按日期倒序排列
+  有 hover 效果（粉紅色背景），無記錄時顯示「暫無登記記錄」提示
+4. 互動功能
+- 表單驗證：必填欄位檢查、至少選一項用具
+- 通知提示：成功/失敗訊息，右上角浮出，3秒後消失
+- 多記錄生成：一次登記可為多個選擇的用具產生多筆記錄
+- 動態更新：班級篩選器自動列出已有記錄的班級
+5. 頁面結構
+- 標題：「🧹 掃具登記系統」 + 副標題「班級清潔用具領用管理」
+- 響應式網格布局（1欄手機、多欄桌面），所有表單輸入框：粉紅色邊框 + 粉紅色聚焦環
+💾 資料庫集成（Data SDK）
+- 資料存儲 ：使用 Canva Data SDK 將所有登記記錄永久保存到 Canva Sheet
+- 資料欄位 ：className, name, tool, quantity, date, note, timestamp
+- 自動同步 ：新增/更新記錄時自動同步到雲端資料庫
+- 資料查看 ：用戶可在 Canva 的 Data 按鈕查看完整的資料試算表`
+            },
+            diary: {
+                title: "📖 2. 每日作業聯絡簿 完整提示詞",
+                tech: "技術規格：Tailwind CSS 3.4.17, Data SDK (Canva Sheet), localStorage 備份, Google Fonts Noto Sans TC",
+                content: `建立一個功能完整的「每日作業聯絡簿」網站。
+【核心功能】
+1. 作業管理系統：六科目分類（國語、數學、社會、自然、英語、其他），支持新增、完成、刪除作業，勾選完成狀態自動更新統計
+2. 資料庫功能：使用Data SDK將所有作業保存到Canva Sheet，本地localStorage備份攜帶物品、服裝、成語、英語資料
+3. 已完成作業文字框：動態生成完成作業列表，支持複製最新或全部作業內容
+4. 統計資訊：圓形進度條顯示完成度百分比、已完成和待完成計數
+5. 作業總覽：模態框顯示所有科目作業及完成進度
+6. 快速操作：新增作業、作業總覽、匯出資料（JSON）、清空所有按鈕
+7. 攜帶物品管理：新增、刪除物品清單
+8. 明日服裝選擇：制服、運動服、便服、其他四個選項，其他支持自訂文字
+9. 每日成語：隨機獲取20個成語及釋義，支持複製，家長檢核勾選
+10. 每日課室英語：隨機獲取35筆課室常用英語，包含中文和音標，支持複製，家長檢核勾選
+【設計風格】
+- 背景：彩虹漸層（粉紅→淡綠→黃橙→橙→紫）
+- 主容器：半透明白色玻璃效果（backdrop-filter: blur）
+- 科目色標：國語粉紅、數學綠、社會橙、自然紫、英語藍、其他洋紫紅
+- 字體：Noto Sans TC
+- 圖標：Font Awesome或Lucide
+- 動畫：淡入、完成脈衝、複製成功按鈕反饋、加載旋轉
+【成語資料庫】
+一心一意、三心二意、四面八方、五光十色、六神無主、七上八下、八仙過海、九牛一毛、十全美、百發百中、千變萬化、萬紫千紅、專心致志、聚精會神、廢寢忘食、鍥而不捨、持之以恆、日積月累、勤能補拙、笨鳥先飛
+【課室英語資料庫】
+包含35筆，分類為：問候與上課開始、課堂指令、課堂管理、鼓勵與反饋、理解檢查、作業與下課`
+            },
+            vote: {
+                title: "🗳️ 3. 快速投票統計系統 完整提示詞",
+                tech: "技術規格：Tailwind CSS, Matter 物理碰撞(選配), Chart.js 圖表庫, QR Code 遠端 API",
+                content: `我想要建立一個快速投票統計系統。系統應該有三種操作模式：
+【教師模式】
+- 教師可以設定投票主題、選擇投票類型（記名 📝 或不記名 🔒 ）、動態新增/移除投票選項（至少2個）。
+- 點擊「開始投票」後系統生成6位數代碼和QR Code，教師可實時看投票統計（選項名稱、票數、百分比）。
+- 教師可複製投票連結、重置投票（自動保存歷史）、將結果匯出到Google試算表。
+- 記錄已投票學生的身份、選擇、時間和意見。
+【學生模式】
+- 學生輸入6位代碼或掃QR Code進入投票。
+- 記名投票：需輸入學號/姓名（必填）和意見（選填），同一人不能重複投票。
+- 不記名投票：直接投票，無需輸入身份。
+- 投票完成後顯示綠色確認訊息，禁用投票按鈕。
+【歷史記錄模式】
+- 顯示所有過去投票記錄（倒序），點擊查看詳細統計。
+- 使用Chart.js顯示柱狀圖，顯示各選項票數 and 百分比。
+- 記名投票時顯示學生意見。
+- 支援查看歷史投票的QR Code、清除所有記錄。
+【設計需求】
+- 使用Tailwind CSS
+- 四種漸層背景色：教師模式紫色(#667eea→#764ba2)、學生投票粉紅(#f093fb→#f5576c)、統計藍色(#4facfe→#00f2fe)、歷史橙色(#ffecd2→#fcb69f)
+- 字體：Noto Sans TC
+- 響應式設計（行動1列、桌面2列）
+- 按鈕懸停效果：上移2px、增加陰影
+- 模態框背景模糊(backdrop-filter: blur(5px))
+- 彩色進度條顯示票數
+【技術細節】
+- 投票代碼：6位隨機英文大寫
+- QR Code：使用https://api.qrserver.com/v1/create-qr-code/生成
+- 儲存：localStorage（最多50筆歷史）
+- 圖表庫：Chart.js
+- 支援Enter鍵快速提交
+- URL Hash支援自動填代碼(#poll=代碼)
+- Google表格連結驗證、測試連線、CSV匯出功能
+- 投票記錄結構：id, title, pollType, options, votes, totalVotes, voters, pollCode, createdAt, endedAt`
+            },
+            teeth: {
+                title: "🦷 4. 班級潔牙紀錄表 完整提示詞",
+                tech: "技術規格：Tailwind CSS, XLSX.js 匯入解析庫, Canva Data SDK, Macaron 風格漸變設計",
+                content: `創建一個國小班級潔牙紀錄管理系統，包含以下功能：
+【學生管理模組】
+- 預設 1-30 號學生（名稱為「學生1」至「學生30」）
+- 支援匯入 Excel 檔案（格式：號碼,姓名）
+- 支援手動貼上資料（格式：1,王小明\n2,李小華）
+- 每個學生可個別刪除
+- 學生列表以卡片形式顯示
+【每日潔牙記錄模組】
+- 日期選擇器（HTML date input）
+- 動態表格：
+  - 平日：顯示「潔牙 (每日)」欄
+  - 週二：加顯「含氟漱口 (每週二)」欄
+- 記錄按鈕：
+  - 未完成：「❌ 未完成」粉紅色
+  - 完成：「✅ 已完成」綠色並縮小
+  - 即時保存到資料庫
+【統計分析模組】
+- 全班統計：潔牙/漱口完成率進度條、完成次數
+- 個人統計：每位學生的完成率進度條
+【資料庫功能】
+- 使用 Data SDK 永久儲存所有記錄
+- 記錄欄位：date, student_number, student_name, tooth_completed, rinse_completed, created_at
+- 修改時自動更新資料庫
+【Google 表格同步】
+- 設定頁面輸入 Google 表格 ID 和工作表名稱
+- 測試連線按鈕驗證存取權限
+- 同步按鈕匯出 CSV 格式供複製貼上
+- 使用 localStorage 儲存設定
+【UI 配色 - Macaron 風格漸變】
+- 粉紅：linear-gradient(135deg, #FFB6C1, #FFC0CB)
+- 藍色：linear-gradient(135deg, #87CEEB, #B0E0E6)
+- 綠色：linear-gradient(135deg, #98FB98, #90EE90)
+- 黃色：linear-gradient(135deg, #F0E68C, #FFFFE0)
+- 紫色：linear-gradient(135deg, #DDA0DD, #E6E6FA)
+- 橙色：linear-gradient(135deg, #FFDAB9, #FFE4B5)
+【頁面結構】
+- 標題：「🦷 班級潔牙紀錄表 🦷」
+- 控制面板：學期選擇、日期選擇、4 個標籤按鈕
+- 4 個分頁：📝 每日記錄（藍色）、👥 學生管理（粉紅色）、📊 統計分析（綠色）、⚙️ Google 設定（紫色）`
+            },
+            health: {
+                title: "🏃 5. 每日運動與健康追蹤 完整提示詞",
+                tech: "技術規格：Tailwind CSS, Mifflin-St Jeor 代謝公式, Canva Data SDK, Lucide Icons, Chart.js",
+                content: `建立一個全功能的「每日運動與健康追蹤系統」，包含以下核心模塊：
+### 🎯 主要功能模塊
+#### 1️⃣ 個人資料管理
+- 性別、年齡、身高、體重設定
+- 自動計算 BMI 指數及狀態評級
+- 使用 Mifflin-St Jeor 方程式計算基礎代謝率 (BMR)
+- 根據活動量等級計算每日總消耗 (TDEE)
+#### 2️⃣ 運動記錄系統
+- 有氧運動: 跑步機、飛輪、飛輪機、游泳等，可自訂時間並動態算卡
+- 重量訓練: 上半身/下半身主要動作。自動判定組數與次數分類為爆發力/力量/耐力
+#### 3️⃣ 運動套餐推薦 (6種)
+- 全身燃脂、肌力增強、均衡、上下半身專攻、入門，可一鍵載入
+#### 4️⃣ 餐食追蹤
+- 四餐分類（早/午/晚/點心），各餐包含預設食物，支援自建食物(含emoji)與3種減重餐單
+#### 5️⃣ 飲水管理系統
+- 環形進度、今日飲水歷史與時間軸，自訂體重飲水提醒計時器
+#### 6️⃣ 熱量分析與統計
+- 7天熱量變化折線圖（餐食、運動、淨消耗），保留30天歷史
+#### 7️⃣ 便利貼模式 (Float Window)
+- 浮動視窗可最小化、拖曳，久坐提醒(45分鐘)監控與工作狀態切換`
+            },
+            read: {
+                title: "🌸 6. 寧靜閱讀空間 完整提示詞",
+                tech: "技術規格：Tailwind CSS, YouTube IFrame Player API, CSS Animation 氣泡特效, Canva Data SDK",
+                content: `請為我創建一個「寧靜閱讀空間」應用，具有以下功能：
+【設計風格】
+- 使用溫暖柔和的漸層背景色（粉紅、淺藍、淺紫的組合）
+- 毛玻璃效果卡片設計，半透明白色背景搭配模糊效果
+- 使用繁體中文字體（Noto Sans TC）
+- 圓潤的邊角（border-radius），整體溫暖親切的風格
+【主要功能區域】
+1. 標題區：「🌸 寧靜閱讀空間 🌸」 + 副標題「在輕柔的音樂中，享受閱讀的美好時光」
+2. YouTube 輕音樂播放區：輸入貼上 URL，自動解析 ID 嵌入播放器，伴隨 🎼 音符漂浮動畫。
+3. 我的閱讀記錄區：新增記錄目前閱讀書籍與日期列表，支援單獨刪除。
+4. 閱讀心得分享區：勵志語錄隨機展示，文字輸入發送心得產生漂浮彩色氣泡(8秒自動消失)。
+5. 老師推薦區：教師推薦書籍及理由管理面板。
+【互動功能】
+- 聚焦變粉紅、Enter 鍵快捷提交
+- 多彩漸層氣泡顏色（粉紅、綠、橘、紫、淺粉等）
+- 數據庫持久化：使用 Data SDK 永久儲存閱讀書籍、推薦與音樂連結`
+            },
+            tree: {
+                title: "🏆 7. 班級爬樹團隊競賽 完整提示詞",
+                tech: "技術規格：Matter.js 視覺化繪圖, XLSX.js Excel 匯入, Canva Data SDK 雲端聯動",
+                content: `創建一個互動式班級團隊競賽系統，以爬樹為主題：
+【核心功能】
+1. 學生資料管理：1-50 人手動或 Excel (.xlsx) 拖曳上傳與預覽
+2. 分組功能：支援 2-6 組自動（隨機）或手動分組
+3. 組長選擇：手動指派或自動隨機產生組長
+4. 競賽設定與五層獎勵：設定分數門檻與獎品，當團隊累計分數達標，觸發水果獎勵領取
+5. 積分管理：團隊 (+1) 與個人 (+1/-1) 即時積分調配
+6. 數據視覺化：繪製樹幹、樹葉、樹根與五層樹枝，各小組分配專屬代表動物(貓、狗、兔、熊等)依分數爬行在樹梢上！
+【模態框架構】
+- 手動分組、手動組長、獎勵明細總覽、Excel 匯入輔助框。
+【數據持久化】
+- 透過 Canva Data SDK 自動更新保存當前所有資料。`
+            },
+            clean: {
+                title: "🧹 8. 班級打掃工作分配表 完整提示詞",
+                tech: "技術規格：Tailwind CSS, XLSX 處理庫, Canva Data SDK 儲存, Lucide 圖標",
+                content: `創建一個「班級打掃工作紀錄表」系統，具以下功能：
+【頁面設計】
+- 使用 Tailwind CSS 設計，採用靛藍色和漸層背景
+- 標題：「班級打掃工作紀錄表 - 每日打掃工作分配與檢核系統」
+- 頂部導航欄採用靛藍色背景
+【核心功能】
+1. 日期與時段選擇：日期選擇器（預設為今天）與時段（早自習/下午打掃）
+2. Excel 匯入學生清單（第一欄座號，第二欄姓名）
+3. 雙分頁系統：
+   - 教室掃區（Tab 1）：12項任務（桌椅整理、窗台、前後地板、走廊、後陽台、衛生股長等）
+   - 外掃區廁所（Tab 2）：男女廁各6項任務（小便斗、鏡子、蹲式、地板牆面等）
+4. 任務卡片配置：
+   - 包含負責學生下拉(支援多選標籤且可點擊移除)
+   - 檢核等等(優良A/良好B/尚可C/待改進D)及可編輯工作敘述與備註。
+5. 匯出 CSV 檔案，使用 Data SDK 永久存至雲端。`
+            },
+            roll: {
+                title: "📋 9. 互動點名與出缺席系統 完整提示詞",
+                tech: "技術規格：Tailwind CSS, XLSX.js 匯入, Canva Data SDK, 實時狀態視覺化",
+                content: `我需要一個互動式點名表網站，具有以下功能：
+【核心功能】
+1. 手動添加學生（含Enter鍵）與 Excel (.xlsx, .xls, .csv) 一鍵智慧導入（自動過濾首行標題，防止重複，上限 999 筆）。
+2. 每位學生配有「出席」與「缺席」快速標記與一鍵全部出席/全部缺席/重置狀態/清空。
+3. 統計面板顯示總人數、出席率、缺席率。
+4. 學生移除確認對話框。
+【視覺化狀態】
+- 未點名：⏳ 灰色背景
+- 出席：✅ 綠色背景
+- 缺席：❌ 紅色背景
+【資料庫整合】
+- 整合 Canva Data SDK 進行單筆 Create/Update/Delete 持久化儲存。`
+            }
+        };
+
+        const aiTeachData = {
+            'ai-img': {
+                title: "🖼️ 圖片 AI 在班級經營的創新應用",
+                overview: "運用生成式 AI 解決教室佈置、獎勵機制、親師通訊插圖的痛點。",
+                steps: [
+                    "打開 Canva 並新增一個「海報」專案。",
+                    "在左側工具列點擊「應用程式 (Apps)」，搜尋並打開「Magic Media (魔法媒體)」或「DALL-E」應用。",
+                    "輸入設計好的繁體中文提示詞（例：『溫暖的森林小動物們在教室裡看書，插畫風格，溫馨，高細節，柔和色彩』）。",
+                    "選擇適合的風格（如：水彩、動畫或 3D 渲染），點擊「產生影像」。",
+                    "將生成的圖像拖曳至背景中，並結合 Canva 內建文字樣式，一鍵完成專屬班級海報。"
+                ],
+                prompt: "「可愛的馬卡龍色系班級獎狀邊框，包含小城堡、氣球和星星，背景為淡粉色天空，童趣水彩手繪風，乾淨背景，無字。」"
+            },
+            'ai-code': {
+                title: "💻 程式 AI 與客製化班級網頁開發",
+                overview: "透過 AI 程式助手（如 Claude / ChatGPT）編寫客製化的單網頁教學工具，並輕鬆部署於 Canva 網站上。",
+                steps: [
+                    "使用完整的提示詞（如本網頁提供的 9 大班級經營提示詞）提供給 AI 工具。",
+                    "要求 AI 輸出一個包含完整 HTML, CSS (Tailwind CDN) 和 JavaScript 的獨立原始碼檔案（Single-file）。",
+                    "程式中嵌入 Canva 提供的 Data SDK (/_sdk/data_sdk.js) 實作雲端試算表連動。",
+                    "在 Canva 專案中新增一個網頁嵌入區塊，將產生的網頁部署上去，即可讓學生透過行動裝置登打資訊並永久儲存！"
+                ],
+                prompt: "「請寫一個單檔案的 HTML 網頁。使用 Tailwind CSS，包含圓形倒數計時器、音效播放、和 Canva Data SDK 同步的功能。介面要求粉紫色漸層風格。」"
+            },
+            'ai-ppt': {
+                title: "📊 簡報 AI 快速生成家長與教學簡報",
+                overview: "利用 AI 秒速搭建教學框架，打破傳統一頁頁排版的時間泥淖。",
+                steps: [
+                    "在 Canva 主頁選擇「簡報」，點擊「魔法設計 (Magic Design)」。",
+                    "輸入您要演講的主題大綱（例：『三年級班級家長會：親師溝通與教學進度報告』）。",
+                    "AI 會自動生成 8-10 頁包含專業文字、配色與配圖的簡報草稿。",
+                    "搭配 Canva 的「批量建立」或「一鍵翻譯」功能，快速翻譯成英文或印尼文，滿足多元家庭的需求。"
+                ],
+                prompt: "「班級家長會親師報告，著重在閱讀素養推廣、日常生活常規、家長協助事項，設計色調為大地色，溫馨且專業。」"
+            },
+            'ai-text': {
+                title: "✍️ 文字 AI 智慧助理編寫評語與學習單",
+                overview: "藉由 Magic Write 撰寫豐富多樣的文字內容，節省教師手寫評語與規劃親師通訊的時間。",
+                steps: [
+                    "在 Canva 專案中，隨選一個文字方塊，或在右下角點擊「魔法寫作 (Magic Write)」。",
+                    "輸入您的具體指令與語氣要求（如：『溫和、鼓勵地撰寫一篇關於學生熱心助人的期末評語』）。",
+                    "您也可以點擊「重寫」、「縮短」或「更有趣」來一鍵調整文字調性。",
+                    "產生的文字可以直接應用在美編精緻的 Canva 卡片或週報模版中。"
+                ],
+                prompt: "「請用一個溫暖且具有教育指導意義的語氣，寫一段 100 字的學生期末評語。該學生平日表現安靜、做事認真、但發言時較缺乏自信。」"
+            },
+            'ai-project': {
+                title: "🚀 專案 AI 班級整合與自動化批量建立",
+                overview: "完美串接「批量建立 (Bulk Create)」功能，一秒產出全班座位名牌與卡片。",
+                steps: [
+                    "在 Canva 設計好一張名牌、生日卡片或座位貼的視覺樣板。",
+                    "點擊「應用程式」，搜尋並啟動「批量建立」。",
+                    "選擇「手動輸入資料」或上傳班級學生名單 CSV 檔（欄位包含學號、姓名）。",
+                    "在設計樣板上的姓名文字方塊按右鍵，選擇「連接資料」，並與名單的『姓名』欄位串接。",
+                    "點擊產生，Canva 會瞬間在新分頁中為全班 30 名學生生成各自專屬的名牌！"
+                ],
+                prompt: "「請產出一份格式為 [學號, 姓名, 生日, 祝福語] 的 10 筆虛擬國小學生名冊 CSV 資料，用於 Canva 批量建立生日卡片測試。」"
+            }
+        };
+
+        // 2. 顯示 Toast 訊息
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-xl flex items-center gap-2 transform translate-x-12 opacity-0 transition-all duration-300 pointer-events-auto bg-white border-l-4 ${
+                type === 'success' ? 'border-green-500 text-green-800' : 'border-red-500 text-red-800'
+            }`;
+            
+            toast.innerHTML = `
+                <span>${type === 'success' ? '✅' : '❌'}</span>
+                <span class="text-xs font-semibold">${message}</span>
+            `;
+            container.appendChild(toast);
+            
+            // 動態展示
+            setTimeout(() => {
+                toast.classList.remove('translate-x-12', 'opacity-0');
+            }, 10);
+
+            // 3秒後消失
+            setTimeout(() => {
+                toast.classList.add('translate-x-12', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 3. 彈窗管理
+        function openModal(type) {
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            
+            if (aiTeachData[type]) {
+                const data = aiTeachData[type];
+                content.innerHTML = `
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-3xl">${data.title.substring(0,2)}</span>
+                        <h3 class="text-2xl font-black text-gray-800">${data.title}</h3>
+                    </div>
+                    <div class="p-4 bg-purple-50 text-purple-800 rounded-2xl text-sm mb-6 leading-relaxed">
+                        <strong>應用概述：</strong> ${data.overview}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-700 mb-3"><i class="fa-solid fa-list-ol mr-2 text-purple-500"></i> 操作步驟指南</h4>
+                            <ol class="space-y-3">
+                                ${data.steps.map((step, idx) => `
+                                    <li class="flex gap-2 text-sm text-gray-600">
+                                        <span class="w-5 h-5 rounded-full bg-purple-100 text-purple-700 text-xs flex items-center justify-center shrink-0 font-bold mt-0.5">${idx+1}</span>
+                                        <span>${step}</span>
+                                    </li>
+                                `).join('')}
+                            </ol>
+                        </div>
+                        <div class="flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-2"><i class="fa-solid fa-wand-magic mr-2 text-pink-500"></i> 推薦黃金 AI 提示詞</h4>
+                                <div class="p-4 bg-gray-50 border border-gray-200 rounded-2xl text-xs text-gray-600 leading-relaxed font-mono relative">
+                                    ${data.prompt}
+                                </div>
+                            </div>
+                            <button onclick="copyText('${data.prompt.replace(/'/g, "\\'")}')" class="mt-4 w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-xl shadow-lg hover:shadow-purple-200 hover:opacity-95 transition-all text-xs flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i> 複製此段推薦提示詞
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            backdrop.classList.remove('hidden');
+        }
+
+        function showPromptDetail(type) {
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            const data = promptData[type];
+
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <h3 class="text-xl md:text-2xl font-black text-gray-800 flex items-center gap-2">
+                        <span>📋</span> ${data.title}
+                    </h3>
+                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold">${data.tech}</span>
+                </div>
+                <div class="p-4 bg-yellow-50 text-yellow-800 rounded-2xl text-xs leading-relaxed mb-4 flex items-start gap-2">
+                    <span>💡</span>
+                    <span><strong>操作指南：</strong> 將此提示詞完整複製，並提供給 Claude 3.5 Sonnet 或 ChatGPT-4o，AI 將直接為您寫出具備 Canva Data SDK 雲端試算表連線、Tailwind 絕美介面的單網頁原始碼檔案！</span>
+                </div>
+                <div class="relative bg-gray-900 rounded-2xl p-4 md:p-6 overflow-x-auto max-h-[50vh] scrollbar">
+                    <pre class="text-xs text-green-400 font-mono leading-relaxed whitespace-pre-wrap">${data.content}</pre>
+                    <button onclick="copyText(promptData['${type}'].content)" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white border border-white/10 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1">
+                        <i class="fa-regular fa-copy"></i> 複製代碼
+                    </button>
+                </div>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button onclick="closeModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold transition-all">關閉</button>
+                    <button onclick="copyFullPrompt('${type}')" class="px-6 py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl text-xs font-bold transition-all shadow-md">複製整段提示詞</button>
+                </div>
+            `;
+            backdrop.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
+
+        // 4. 複製剪貼簿輔助
+        function copyText(text) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const success = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                if (success) {
+                    showToast('複製成功！可直接貼至 AI 對話框產生網頁代碼');
+                } else {
+                    showToast('複製失敗，請手動複製！', 'error');
+                }
+            } catch (err) {
+                showToast('複製失敗：' + err, 'error');
+            }
+        }
+
+        // 複製整段提示詞
+        function copyFullPrompt(type) {
+            if (promptData[type]) {
+                copyText(promptData[type].content);
+            }
+        }
+
+        // 5. 提示詞篩選器邏輯
+        document.getElementById('prompt-filter').addEventListener('change', function(e) {
+            const val = e.target.value;
+            const cards = document.querySelectorAll('.prompt-card');
+            cards.forEach(card => {
+                if (val === 'all' || card.getAttribute('data-type') === val) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
